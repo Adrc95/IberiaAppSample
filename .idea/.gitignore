@@ -1,0 +1,11 @@
+# Android Studio / IntelliJ IDEA
+/shelf/
+/workspace.xml
+/caches/
+/libraries/
+/modules.xml
+/navEditor.xml
+/assetWizardSettings.xml
+/AndroidProjectSystem.xml
+/misc.xml
+/deploymentTargetSelector.xml
