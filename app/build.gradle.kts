@@ -1,4 +1,5 @@
 import java.util.Properties
+import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
     alias(libs.plugins.android.application)
@@ -37,7 +38,7 @@ android {
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        testInstrumentationRunner = "com.adrc95.iberia.HiltTestRunner"
     }
 
     buildTypes {
@@ -59,6 +60,17 @@ android {
         buildConfig = true
         shaders = false
     }
+
+    sourceSets {
+        getByName("test").java.directories.add("src/sharedTest/java")
+        getByName("androidTest").java.directories.add("src/sharedTest/java")
+    }
+}
+
+tasks.withType<KotlinCompile>().configureEach {
+    if (name == "compileDebugUnitTestKotlin" || name == "compileDebugAndroidTestKotlin") {
+        source("src/sharedTest/java")
+    }
 }
 
 dependencies {
@@ -74,6 +86,7 @@ dependencies {
     implementation(libs.okhttp)
     implementation(libs.okhttp.logging)
     implementation(libs.kotlinx.serialization.json)
+    implementation(libs.kotlinx.coroutines.android)
     implementation(libs.kotlinx.collections.immutable)
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.coil.compose)
@@ -102,6 +115,11 @@ dependencies {
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
+    androidTestImplementation(libs.kotlinx.coroutines.test)
+    androidTestImplementation(libs.turbine)
+    androidTestImplementation(libs.mockwebserver)
+    androidTestImplementation(libs.hilt.android.testing)
+    kspAndroidTest(libs.hilt.compiler)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
 }

@@ -1,0 +1,48 @@
+[
+  {
+    "number": "IB 3137",
+    "callSign": "IBE3137",
+    "status": "Expected",
+    "codeshareStatus": "IsOperator",
+    "isCargo": false,
+    "aircraft": {
+      "reg": "EC-MXY",
+      "modeS": "345678",
+      "model": "Airbus A320",
+      "image": { "url": "https://example.com/plane.jpg", "author": "Autor" }
+    },
+    "airline": { "name": "Iberia", "iata": "IB", "icao": "IBE" },
+    "departure": {
+      "airport": {
+        "iata": "MAD",
+        "shortName": "-Agoncillo",
+        "name": "Adolfo Suárez Madrid-Barajas",
+        "municipalityName": "Madrid",
+        "location": { "lat": 40.4722, "lon": -3.5608 }
+      },
+      "scheduledTime": { "utc": "2026-12-03 10:00Z", "local": "2026-12-03 11:00+01:00" },
+      "revisedTime": null,
+      "predictedTime": null,
+      "terminal": "4",
+      "gate": "J50",
+      "checkInDesk": "Mostrador 210"
+    },
+    "arrival": {
+      "airport": {
+        "iata": "AGP",
+        "shortName": "Costa del Sol",
+        "name": "Málaga",
+        "municipalityName": "Málaga",
+        "location": { "lat": 36.6749, "lon": -4.4991 }
+      },
+      "scheduledTime": { "utc": "2026-12-03 11:15Z", "local": "2026-12-03 12:15+01:00" },
+      "revisedTime": null,
+      "predictedTime": null,
+      "terminal": "1",
+      "gate": null,
+      "checkInDesk": null
+    },
+    "greatCircleDistance": { "km": 431.4, "nm": 233.2 },
+    "lastUpdatedUtc": "2026-12-03 09:00Z"
+  }
+]

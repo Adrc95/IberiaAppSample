@@ -1,0 +1,73 @@
+{
+  "departures": [
+    {
+      "number": "IB 3137",
+      "callSign": "IBE3137",
+      "status": "Expected",
+      "codeshareStatus": "IsOperator",
+      "isCargo": false,
+      "aircraft": { "reg": "EC-MXY", "model": "Airbus A320" },
+      "airline": { "name": "Iberia", "iata": "IB", "icao": "IBE" },
+      "departure": {
+        "scheduledTime": { "utc": "2026-12-03 10:00Z", "local": "2026-12-03 11:00+01:00" },
+        "revisedTime": null,
+        "terminal": "4",
+        "gate": "J50",
+        "airport": null
+      },
+      "arrival": {
+        "scheduledTime": { "utc": "2026-12-03 11:15Z", "local": "2026-12-03 12:15+01:00" },
+        "revisedTime": null,
+        "terminal": "1",
+        "gate": null,
+        "airport": { "iata": "AGP", "name": "Málaga" }
+      }
+    },
+    {
+      "number": "IB 9999",
+      "callSign": null,
+      "status": "Expected",
+      "codeshareStatus": null,
+      "isCargo": false,
+      "aircraft": null,
+      "airline": null,
+      "departure": {
+        "scheduledTime": { "utc": "2026-12-03 10:00Z", "local": "2026-12-03 11:00+01:00" },
+        "revisedTime": null,
+        "terminal": null,
+        "gate": null,
+        "airport": null
+      },
+      "arrival": {
+        "scheduledTime": { "utc": "2026-12-03 11:00Z", "local": "2026-12-03 12:00+01:00" },
+        "revisedTime": null,
+        "terminal": null,
+        "gate": null,
+        "airport": { "iata": null, "name": "Sin código" }
+      }
+    },
+    {
+      "number": "IB 8888",
+      "callSign": null,
+      "status": "Expected",
+      "codeshareStatus": null,
+      "isCargo": false,
+      "aircraft": null,
+      "airline": null,
+      "departure": {
+        "scheduledTime": { "utc": "2026-12-03 09:00Z", "local": "2026-12-03 10:00+01:00" },
+        "revisedTime": null,
+        "terminal": null,
+        "gate": null,
+        "airport": null
+      },
+      "arrival": {
+        "scheduledTime": { "utc": "2026-12-03 09:30Z", "local": "2026-12-03 10:30+01:00" },
+        "revisedTime": null,
+        "terminal": null,
+        "gate": null,
+        "airport": { "iata": "JFK", "name": "Nueva York" }
+      }
+    }
+  ]
+}

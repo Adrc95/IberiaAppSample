@@ -1,0 +1,21 @@
+{
+  "count": 2,
+  "items": [
+    {
+      "icao": "LEMD",
+      "iata": "MAD",
+      "name": "Adolfo Suárez Madrid-Barajas",
+      "shortName": "Madrid",
+      "municipalityName": "Madrid",
+      "countryCode": "ES"
+    },
+    {
+      "icao": "LEAG",
+      "iata": "AGP",
+      "name": "Málaga-Costa del Sol",
+      "shortName": "-Agoncillo",
+      "municipalityName": "Málaga",
+      "countryCode": "ES"
+    }
+  ]
+}
