@@ -1,0 +1,70 @@
+package com.adrc95.iberia.framework.network
+
+object NetworkConstants {
+    const val CONNECT_TIMEOUT_SECONDS = 10L
+    const val READ_TIMEOUT_SECONDS = 30L
+    const val WRITE_TIMEOUT_SECONDS = 30L
+    const val HTTP_TOO_MANY_REQUESTS = 429
+    const val RETRY_AFTER_HEADER = "Retry-After"
+    const val CACHE_SIZE = 10L * 1024 * 1024
+    const val CACHE_DIR = "http_cache"
+    const val JSON_TYPE = "application/json"
+    const val AERODATABOX_HOST = "aerodatabox.p.rapidapi.com"
+    const val RAPIDAPI_KEY_HEADER = "X-RapidAPI-Key"
+    const val RAPIDAPI_HOST_HEADER = "X-RapidAPI-Host"
+    const val FLIGHT_DIRECTION_DEPARTURE = "Departure"
+    const val FLIGHT_STATUS_SCHEDULED = "Scheduled"
+    const val FLIGHT_STATUS_EXPECTED = "Expected"
+    const val FLIGHT_STATUS_DEPARTED = "Departed"
+    const val FLIGHT_STATUS_ARRIVED = "Arrived"
+    const val FLIGHT_STATUS_DELAYED = "Delayed"
+    const val FLIGHT_STATUS_CANCELLED = "Cancelled"
+    const val FLIGHT_STATUS_DIVERTED = "Diverted"
+    const val FLIGHT_STATUS_CHECK_IN = "CheckIn"
+    const val FLIGHT_STATUS_BOARDING = "Boarding"
+    const val FLIGHT_STATUS_GATE_CLOSED = "GateClosed"
+    const val HOURS_PER_DAY = 24
+    const val FLIGHT_WINDOW_HOURS = 12
+
+    // Campos JSON de la API
+    const val FIELD_COUNT = "count"
+    const val FIELD_ITEMS = "items"
+    const val FIELD_ICAO = "icao"
+    const val FIELD_IATA = "iata"
+    const val FIELD_NAME = "name"
+    const val FIELD_SHORT_NAME = "shortName"
+    const val FIELD_MUNICIPALITY_NAME = "municipalityName"
+    const val FIELD_COUNTRY_CODE = "countryCode"
+    const val FIELD_NUMBER = "number"
+    const val FIELD_CALL_SIGN = "callSign"
+    const val FIELD_STATUS = "status"
+    const val FIELD_CODESHARE_STATUS = "codeshareStatus"
+    const val FIELD_IS_CARGO = "isCargo"
+    const val FIELD_AIRCRAFT = "aircraft"
+    const val FIELD_AIRLINE = "airline"
+    const val FIELD_DEPARTURE = "departure"
+    const val FIELD_ARRIVAL = "arrival"
+    const val FIELD_GREAT_CIRCLE_DISTANCE = "greatCircleDistance"
+    const val FIELD_LAST_UPDATED_UTC = "lastUpdatedUtc"
+    const val FIELD_AIRPORT = "airport"
+    const val FIELD_SCHEDULED_TIME = "scheduledTime"
+    const val FIELD_REVISED_TIME = "revisedTime"
+    const val FIELD_PREDICTED_TIME = "predictedTime"
+    const val FIELD_TERMINAL = "terminal"
+    const val FIELD_GATE = "gate"
+    const val FIELD_CHECK_IN_DESK = "checkInDesk"
+    const val FIELD_LOCATION = "location"
+    const val FIELD_LAT = "lat"
+    const val FIELD_LON = "lon"
+    const val FIELD_KM = "km"
+    const val FIELD_NM = "nm"
+    const val FIELD_REG = "reg"
+    const val FIELD_MODE_S = "modeS"
+    const val FIELD_MODEL = "model"
+    const val FIELD_IMAGE = "image"
+    const val FIELD_URL = "url"
+    const val FIELD_AUTHOR = "author"
+    const val FIELD_DEPARTURES = "departures"
+    const val FIELD_UTC = "utc"
+    const val FIELD_LOCAL = "local"
+}
