@@ -4,6 +4,7 @@ import com.adrc95.iberia.framework.network.NetworkConstants.FLIGHT_DIRECTION_DEP
 import com.adrc95.iberia.framework.network.dto.AirportSearchResponseDto
 import com.adrc95.iberia.framework.network.dto.FlightDetailDto
 import com.adrc95.iberia.framework.network.dto.FlightsResponseDto
+import retrofit2.Response
 import retrofit2.http.GET
 import retrofit2.http.Path
 import retrofit2.http.Query
@@ -33,7 +34,7 @@ interface AeroDataBoxService {
         @Query("withCodeshared") withCodeshared: Boolean = false,
         @Query("withCargo") withCargo: Boolean = false,
         @Query("withPrivate") withPrivate: Boolean = false,
-    ): FlightsResponseDto?
+    ): Response<FlightsResponseDto>
 
     @GET("flights/number/{number}/{date}")
     suspend fun getFlightDetail(
@@ -41,5 +42,5 @@ interface AeroDataBoxService {
         @Path("date") date: String,
         @Query("withAircraftImage") withAircraftImage: Boolean = true,
         @Query("withLocation") withLocation: Boolean = false,
-    ): List<FlightDetailDto>?
+    ): Response<List<FlightDetailDto>>
 }

@@ -5,6 +5,7 @@ object NetworkConstants {
     const val READ_TIMEOUT_SECONDS = 30L
     const val WRITE_TIMEOUT_SECONDS = 30L
     const val HTTP_TOO_MANY_REQUESTS = 429
+    const val HTTP_NO_CONTENT = 204
     const val RETRY_AFTER_HEADER = "Retry-After"
     const val CACHE_SIZE = 10L * 1024 * 1024
     const val CACHE_DIR = "http_cache"

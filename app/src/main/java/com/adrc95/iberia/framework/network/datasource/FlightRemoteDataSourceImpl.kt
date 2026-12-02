@@ -5,12 +5,14 @@ import com.adrc95.iberia.data.datasource.FlightRemoteDataSource
 import com.adrc95.iberia.domain.exception.AppError
 import com.adrc95.iberia.domain.exception.Result
 import com.adrc95.iberia.domain.model.Flight
+import com.adrc95.iberia.framework.network.NetworkConstants.HTTP_NO_CONTENT
 import com.adrc95.iberia.framework.network.mapper.toApiWindows
 import com.adrc95.iberia.framework.network.mapper.toDomainOrNull
 import com.adrc95.iberia.framework.network.service.AeroDataBoxService
 import com.adrc95.iberia.framework.tryCall
 import java.time.LocalDate
 import javax.inject.Inject
+import retrofit2.HttpException
 
 class FlightRemoteDataSourceImpl @Inject constructor(private val service: AeroDataBoxService) : FlightRemoteDataSource {
     override suspend fun searchFlights(
@@ -25,15 +27,24 @@ class FlightRemoteDataSourceImpl @Inject constructor(private val service: AeroDa
         for ((from, to) in date.toApiWindows()) {
             val result =
                 tryCall {
-                    service
-                        .getAirportDepartures(
+                    val response =
+                        service.getAirportDepartures(
                             airportIata = originIata,
                             fromDateTime = from,
                             toDateTime = to,
-                        )?.departures
-                        .orEmpty()
-                        .mapNotNull { it.toDomainOrNull(originIata) }
-                        .filter { it.arrival.airportIata == destinationIata }
+                        )
+
+                    if (response.code() == HTTP_NO_CONTENT) {
+                        emptyList()
+                    } else {
+                        if (!response.isSuccessful) throw HttpException(response)
+
+                        response.body()
+                            ?.departures
+                            .orEmpty()
+                            .mapNotNull { it.toDomainOrNull(originIata) }
+                            .filter { it.arrival.airportIata == destinationIata }
+                    }
                 }
             when (result) {
                 is Result.Error -> return result
