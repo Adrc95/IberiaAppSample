@@ -17,15 +17,18 @@ import io.mockk.MockKAnnotations
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.impl.annotations.MockK
-import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
+import java.util.concurrent.atomic.AtomicBoolean
+import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class AirportSearchViewModelTest {
@@ -79,6 +82,33 @@ class AirportSearchViewModelTest {
             advanceTimeBy((SEARCH_DEBOUNCE_MILLIS + 1).milliseconds)
             // Then
             assertTrue(awaitUntil { it.hasSearched }.hasSearched)
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun `given a search in progress when a new query arrives then cancels the previous one`() = runTest(mainDispatcherRule.scheduler) {
+        // Given
+        val firstSearchDelayMillis = 1_000L
+        val firstSearchCompleted = AtomicBoolean(false)
+        coEvery { searchAirports("mad") } coAnswers {
+            delay(firstSearchDelayMillis.milliseconds)
+            firstSearchCompleted.set(true)
+            Result.Success(listOf(airport()))
+        }
+        coEvery { searchAirports("mal") } returns Result.Success(listOf(airport { withIata("AGP") }))
+        val viewModel = createViewModel()
+        viewModel.uiState.test {
+            awaitUntil { it.isNearby }
+            // When
+            viewModel.onQueryChange("mad")
+            advanceTimeBy((SEARCH_DEBOUNCE_MILLIS + 1).milliseconds)
+            viewModel.onQueryChange("mal")
+            advanceTimeBy((SEARCH_DEBOUNCE_MILLIS + 1).milliseconds)
+            // Then
+            val state = awaitUntil { it.hasSearched && it.query == "mal" }
+            assertEquals(listOf("AGP"), state.airports.map { it.iata })
+            assertFalse(firstSearchCompleted.get())
             cancelAndIgnoreRemainingEvents()
         }
     }
