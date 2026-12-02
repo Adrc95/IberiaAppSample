@@ -57,6 +57,18 @@ Comandos principales:
 ./gradlew ktlintCheck
 ```
 
+### Ktlint y hook de Git
+
+El estilo se comprueba con [ktlint](https://github.com/ktlint/ktlint), configurado en `.editorconfig`.
+
+El repositorio incluye un hook de pre-commit (`.githooks/pre-commit`) que formatea el código, vuelve a añadir los ficheros modificados y aborta el commit si `ktlintCheck` falla. Se activa una vez por clon:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+Si necesitas saltarlo en un commit puntual: `git commit --no-verify`.
+
 ## Organización del proyecto
 
 He organizado el código separando la interfaz, la lógica de la aplicación y todo lo relacionado con los datos.
@@ -170,6 +182,19 @@ Comprueban el funcionamiento de:
 
 Para evitar repetir código entre pruebas, he agrupado los builders, fakes y otras utilidades compartidas en `app/src/sharedTest`.
 
+## Integración continua (CI)
+
+El repositorio incluye un workflow de GitHub Actions (`.github/workflows/ci.yml`) que se ejecuta en cada push a `master` y en cada pull request contra `master`. También se puede lanzar manualmente desde la pestaña Actions (`workflow_dispatch`).
+
+Lanza estos jobs en paralelo:
+
+- **Tests unitarios:** `./gradlew :app:testDebugUnitTest` y publica los resultados JUnit.
+- **Build:** ensambla el APK de debug (`:app:assembleDebug`) y lo sube como artefacto.
+- **Análisis estático:** `./gradlew :app:ktlintCheck` para comprobar el estilo.
+- **Tests instrumentados:** `connectedDebugAndroidTest` en un emulador Android (API 24) con snapshot de AVD cacheado. Cubre las pantallas con Compose Test, Room en memoria, DataStore y la red con MockWebServer.
+
+Un push mientras hay una ejecución en curso cancela la anterior (`concurrency` con `cancel-in-progress`).
+
 </details>
 
 <details>
@@ -228,6 +253,18 @@ Main commands:
 # Check the code style
 ./gradlew ktlintCheck
 ```
+
+### Ktlint and Git hook
+
+Code style is checked with [ktlint](https://github.com/ktlint/ktlint), configured in `.editorconfig`.
+
+The repository includes a pre-commit hook (`.githooks/pre-commit`) that formats the code, re-stages the modified files and aborts the commit if `ktlintCheck` fails. Enable it once per clone:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+If you need to skip it for a single commit: `git commit --no-verify`.
 
 ## Project organisation
 
@@ -341,5 +378,18 @@ They check the behaviour of:
 - The six screens of the app using Compose Test.
 
 To avoid repeating code between tests, I grouped builders, fakes and other shared utilities in `app/src/sharedTest`.
+
+## Continuous Integration (CI)
+
+The repository includes a GitHub Actions workflow (`.github/workflows/ci.yml`) that runs on every push to `master` and on every pull request targeting `master`. It can also be triggered manually from the Actions tab (`workflow_dispatch`).
+
+It runs these jobs in parallel:
+
+- **Unit tests:** `./gradlew :app:testDebugUnitTest` and publishes the JUnit results.
+- **Build:** assembles the debug APK (`:app:assembleDebug`) and uploads it as an artifact.
+- **Static analysis:** `./gradlew :app:ktlintCheck` to enforce the code style.
+- **Instrumented tests:** `connectedDebugAndroidTest` on an Android emulator (API 24) with a cached AVD snapshot. It covers the Compose screens, in-memory Room, DataStore and the network with MockWebServer.
+
+A push while a run is in progress cancels the previous run (`concurrency` with `cancel-in-progress`).
 
 </details>
