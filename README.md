@@ -152,6 +152,38 @@ En la pantalla de detalle se muestra información como:
 
 La pantalla inicial está centrada en la búsqueda de vuelos, ya que es el objetivo principal de la aplicación. La búsqueda de aeropuertos tiene su propia pantalla y se puede acceder a ella desde el formulario inicial.
 
+## Capturas de pantalla
+
+### Modo claro
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/search.png" height="500" alt="Pantalla de búsqueda" /><br/><b>Búsqueda</b></td>
+    <td align="center"><img src="docs/screenshots/airports.png" height="500" alt="Búsqueda de aeropuertos" /><br/><b>Aeropuertos</b></td>
+    <td align="center"><img src="docs/screenshots/dates.png" height="500" alt="Selección de fechas" /><br/><b>Fechas</b></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/flights.png" height="500" alt="Resultados de vuelos" /><br/><b>Vuelos</b></td>
+    <td align="center"><img src="docs/screenshots/detail.png" height="500" alt="Detalle del vuelo" /><br/><b>Detalle</b></td>
+    <td align="center"><img src="docs/screenshots/settings.png" height="500" alt="Ajustes" /><br/><b>Ajustes</b></td>
+  </tr>
+</table>
+
+### Modo oscuro
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/search_dark.png" height="500" alt="Pantalla de búsqueda en modo oscuro" /><br/><b>Búsqueda</b></td>
+    <td align="center"><img src="docs/screenshots/airports_dark.png" height="500" alt="Búsqueda de aeropuertos en modo oscuro" /><br/><b>Aeropuertos</b></td>
+    <td align="center"><img src="docs/screenshots/dates_dark.png" height="500" alt="Selección de fechas en modo oscuro" /><br/><b>Fechas</b></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/flights_dark.png" height="500" alt="Resultados de vuelos en modo oscuro" /><br/><b>Vuelos</b></td>
+    <td align="center"><img src="docs/screenshots/detail_dark.png" height="500" alt="Detalle del vuelo en modo oscuro" /><br/><b>Detalle</b></td>
+    <td align="center"><img src="docs/screenshots/settings_dark.png" height="500" alt="Ajustes en modo oscuro" /><br/><b>Ajustes</b></td>
+  </tr>
+</table>
+
 ## Tests
 
 He dedicado bastante atención a comprobar que las distintas partes de la aplicación funcionan correctamente, tanto de forma individual como en conjunto.
@@ -348,6 +380,38 @@ The detail screen shows information such as:
 - Distance and operator.
 
 The first screen focuses on flight search, as it is the main purpose of the app. Airport search has its own screen and can be reached from the initial form.
+
+## Screenshots
+
+### Light mode
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/search.png" height="500" alt="Search screen" /><br/><b>Search</b></td>
+    <td align="center"><img src="docs/screenshots/airports.png" height="500" alt="Airport search screen" /><br/><b>Airports</b></td>
+    <td align="center"><img src="docs/screenshots/dates.png" height="500" alt="Date selection screen" /><br/><b>Dates</b></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/flights.png" height="500" alt="Flight results screen" /><br/><b>Flights</b></td>
+    <td align="center"><img src="docs/screenshots/detail.png" height="500" alt="Flight detail screen" /><br/><b>Detail</b></td>
+    <td align="center"><img src="docs/screenshots/settings.png" height="500" alt="Settings screen" /><br/><b>Settings</b></td>
+  </tr>
+</table>
+
+### Dark mode
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/search_dark.png" height="500" alt="Search screen in dark mode" /><br/><b>Search</b></td>
+    <td align="center"><img src="docs/screenshots/airports_dark.png" height="500" alt="Airport search screen in dark mode" /><br/><b>Airports</b></td>
+    <td align="center"><img src="docs/screenshots/dates_dark.png" height="500" alt="Date selection screen in dark mode" /><br/><b>Dates</b></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/flights_dark.png" height="500" alt="Flight results screen in dark mode" /><br/><b>Flights</b></td>
+    <td align="center"><img src="docs/screenshots/detail_dark.png" height="500" alt="Flight detail screen in dark mode" /><br/><b>Detail</b></td>
+    <td align="center"><img src="docs/screenshots/settings_dark.png" height="500" alt="Settings screen in dark mode" /><br/><b>Settings</b></td>
+  </tr>
+</table>
 
 ## Tests
 
