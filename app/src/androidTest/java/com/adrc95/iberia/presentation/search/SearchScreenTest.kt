@@ -2,11 +2,13 @@ package com.adrc95.iberia.presentation.search
 
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToIndex
 import com.adrc95.iberia.R
 import com.adrc95.iberia.presentation.builder.airportDisplay
 import com.adrc95.iberia.presentation.builder.recentFlightDisplay
@@ -138,6 +140,7 @@ class SearchScreenTest {
 
         // When
         setContent(state = searchableState().copy(recentFlights = persistentListOf(recent)))
+        scrollToRecentFlights()
 
         // Then
         composeTestRule.onNodeWithText(R.string.recent_flights_title.string()).assertIsDisplayed()
@@ -155,6 +158,7 @@ class SearchScreenTest {
         )
 
         // When
+        scrollToRecentFlights()
         composeTestRule.onNodeWithText(recent.number).performClick()
 
         // Then
@@ -172,6 +176,7 @@ class SearchScreenTest {
         )
 
         // When
+        scrollToRecentFlights()
         composeTestRule
             .onNodeWithContentDescription(R.string.recent_flights_delete.string(recent.number))
             .performClick()
@@ -208,6 +213,11 @@ class SearchScreenTest {
                 )
             }
         }
+    }
+
+    private fun scrollToRecentFlights() {
+        val recentFlightsIndex = 2
+        composeTestRule.onNode(hasScrollToIndexAction()).performScrollToIndex(recentFlightsIndex)
     }
 
     private fun searchableState() = SearchViewModel.SearchUiState(
