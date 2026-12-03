@@ -1,6 +1,5 @@
 package com.adrc95.iberia.domain.usecase
 
-import com.adrc95.iberia.domain.DEFAULT_TRIP_DAYS
 import com.adrc95.iberia.domain.builder.INBOUND
 import com.adrc95.iberia.domain.builder.OUTBOUND
 import com.adrc95.iberia.domain.builder.lastSearch
@@ -32,14 +31,14 @@ class ResolveTripDatesUseCaseTest {
     }
 
     @Test
-    fun `when round trip without return date then defaults to three days`() {
+    fun `when round trip without return date then leaves the end empty`() {
         // Given
         val search = lastSearch { withInboundDate(null) }
         // When
         val result = useCase(search, picked = null)
         // Then
         assertEquals(OUTBOUND, result.start)
-        assertEquals(OUTBOUND.plusDays(DEFAULT_TRIP_DAYS.toLong()), result.end)
+        assertNull(result.end)
     }
 
     @Test
@@ -49,6 +48,17 @@ class ResolveTripDatesUseCaseTest {
             withInboundDate(null)
             withIsRoundTrip(false)
         }
+        // When
+        val result = useCase(search, picked = null)
+        // Then
+        assertEquals(OUTBOUND, result.start)
+        assertNull(result.end)
+    }
+
+    @Test
+    fun `when one way with a stored return date then ignores it`() {
+        // Given
+        val search = lastSearch { withIsRoundTrip(false) }
         // When
         val result = useCase(search, picked = null)
         // Then

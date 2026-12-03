@@ -63,7 +63,7 @@ internal fun SelectionHeader(
                 )
                 DateBox(
                     label = stringResource(if (state.isOneWay) R.string.dates_no_return else R.string.dates_return),
-                    date = if (state.isOneWay) null else state.endDate,
+                    date = if (state.isOneWay) null else state.endDate ?: state.startDate,
                     placeholder = if (state.isOneWay) "—" else null,
                     isSecondary = false,
                     enabled = !state.isOneWay,

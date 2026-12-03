@@ -66,12 +66,7 @@ class SearchViewModel @Inject constructor(
         )
 
     fun onTripTypeChange(tripType: TripTypeDisplayModel) = update { saved ->
-        val isRoundTrip = tripType == TripTypeDisplayModel.ROUND_TRIP
-
-        saved.copy(
-            isRoundTrip = isRoundTrip,
-            inboundDate = if (isRoundTrip) saved.inboundDate else null,
-        )
+        saved.copy(isRoundTrip = tripType == TripTypeDisplayModel.ROUND_TRIP)
     }
 
     fun onSwap() = update { saved ->
@@ -91,8 +86,15 @@ class SearchViewModel @Inject constructor(
     fun onDatesSelected(
         outbound: LocalDate?,
         inbound: LocalDate?,
+        isOneWay: Boolean,
     ) = update { saved ->
-        saved.copy(outboundDate = outbound, inboundDate = inbound)
+        val resolvedInbound =
+            when {
+                isOneWay -> null
+                inbound != null -> inbound
+                else -> outbound
+            }
+        saved.copy(outboundDate = outbound, inboundDate = resolvedInbound)
     }
 
     fun onRemoveRecentFlight(flight: RecentFlightDisplayModel) {
@@ -120,6 +122,10 @@ class SearchViewModel @Inject constructor(
         val recentFlights: ImmutableList<RecentFlightDisplayModel> = persistentListOf(),
     ) {
         val canSearch: Boolean
-            get() = origin != null && destination != null && dates != null
+            get() =
+                origin != null &&
+                    destination != null &&
+                    dates != null &&
+                    (tripType == TripTypeDisplayModel.ONE_WAY || dates.inboundDay.isNotBlank())
     }
 }

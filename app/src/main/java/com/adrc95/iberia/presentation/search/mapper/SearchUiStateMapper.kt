@@ -51,6 +51,6 @@ private fun LocalDate.toTripDates(
 ): TripDatesDisplayModel = TripDatesDisplayModel(
     outboundDay = shortDate(),
     outboundWeekday = weekdayShort(),
-    inboundDay = if (isRoundTrip) inbound?.shortDate().orEmpty() else "",
-    inboundWeekday = if (isRoundTrip) inbound?.weekdayShort().orEmpty() else "",
+    inboundDay = if (isRoundTrip) (inbound ?: this).shortDate() else "",
+    inboundWeekday = if (isRoundTrip) (inbound ?: this).weekdayShort() else "",
 )

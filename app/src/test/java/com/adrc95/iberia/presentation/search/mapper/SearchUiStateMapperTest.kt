@@ -14,10 +14,8 @@ class SearchUiStateMapperTest {
     fun `given a round trip when mapping then exposes the route and the dates`() {
         // Given
         val search = lastSearch()
-
         // When
         val state = search.toUiState()
-
         // Then
         assertEquals(TripTypeDisplayModel.ROUND_TRIP, state.tripType)
         assertEquals("MAD", state.origin?.iata)
@@ -33,13 +31,35 @@ class SearchUiStateMapperTest {
             withInboundDate(null)
             withIsRoundTrip(false)
         }
-
         // When
         val state = search.toUiState()
-
         // Then
         assertEquals(TripTypeDisplayModel.ONE_WAY, state.tripType)
         assertEquals("", state.dates?.inboundDay)
+    }
+
+    @Test
+    fun `given a round trip without inbound date when mapping then repeats the outbound as return`() {
+        // Given
+        val search = lastSearch { withInboundDate(null) }
+        // When
+        val state = search.toUiState()
+        // Then
+        assertEquals(state.dates?.outboundDay, state.dates?.inboundDay)
+        assertTrue(state.canSearch)
+    }
+
+    @Test
+    fun `given a one way without inbound date when mapping then can search`() {
+        // Given
+        val search = lastSearch {
+            withInboundDate(null)
+            withIsRoundTrip(false)
+        }
+        // When
+        val state = search.toUiState()
+        // Then
+        assertTrue(state.canSearch)
     }
 
     @Test
@@ -51,10 +71,8 @@ class SearchUiStateMapperTest {
             withCity(MADRID.city)
             withCountry(MADRID.country)
         }
-
         // When
         val saved = airport.toSavedAirport()
-
         // Then
         assertEquals(airport.iata, saved.iata)
         assertEquals(airport.name, saved.name)

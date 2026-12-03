@@ -99,7 +99,7 @@ class SearchViewModelTest {
     }
 
     @Test
-    fun `given one way when changing the trip type then saves it without return date`() = runTest(mainDispatcherRule.scheduler) {
+    fun `given one way when changing the trip type then keeps the stored return date`() = runTest(mainDispatcherRule.scheduler) {
         // Given
         val viewModel = createViewModel()
         // When
@@ -108,7 +108,7 @@ class SearchViewModelTest {
         // Then
         coVerify {
             saveLastSearch(
-                match { saved -> !saved.isRoundTrip && saved.inboundDate == null },
+                match { saved -> !saved.isRoundTrip && saved.inboundDate == INBOUND },
             )
         }
     }
@@ -166,12 +166,42 @@ class SearchViewModelTest {
         // Given
         val viewModel = createViewModel()
         // When
-        viewModel.onDatesSelected(outbound = OUTBOUND, inbound = INBOUND)
+        viewModel.onDatesSelected(outbound = OUTBOUND, inbound = INBOUND, isOneWay = false)
         advanceUntilIdle()
         // Then
         coVerify {
             saveLastSearch(
                 match { saved -> saved.outboundDate == OUTBOUND && saved.inboundDate == INBOUND },
+            )
+        }
+    }
+
+    @Test
+    fun `when a round trip has only the outbound date then uses it as return`() = runTest(mainDispatcherRule.scheduler) {
+        // Given
+        val viewModel = createViewModel()
+        // When
+        viewModel.onDatesSelected(outbound = OUTBOUND, inbound = null, isOneWay = false)
+        advanceUntilIdle()
+        // Then
+        coVerify {
+            saveLastSearch(
+                match { saved -> saved.outboundDate == OUTBOUND && saved.inboundDate == OUTBOUND },
+            )
+        }
+    }
+
+    @Test
+    fun `when a one way has only the outbound date then keeps the return empty`() = runTest(mainDispatcherRule.scheduler) {
+        // Given
+        val viewModel = createViewModel()
+        // When
+        viewModel.onDatesSelected(outbound = OUTBOUND, inbound = null, isOneWay = true)
+        advanceUntilIdle()
+        // Then
+        coVerify {
+            saveLastSearch(
+                match { saved -> saved.outboundDate == OUTBOUND && saved.inboundDate == null },
             )
         }
     }

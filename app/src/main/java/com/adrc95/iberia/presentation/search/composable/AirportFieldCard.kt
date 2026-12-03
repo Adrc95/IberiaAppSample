@@ -21,7 +21,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
@@ -31,7 +30,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.adrc95.iberia.R
 import com.adrc95.iberia.presentation.core.model.AirportDisplayModel
-import com.adrc95.iberia.presentation.ui.theme.LightSecondaryFixed
 
 @Composable
 internal fun AirportFieldCard(
@@ -87,7 +85,7 @@ internal fun AirportFieldCard(
                     fontWeight = if (isDestination) FontWeight.Bold else FontWeight.SemiBold,
                     color =
                     if (isDestination) {
-                        MaterialTheme.colorScheme.secondary
+                        MaterialTheme.colorScheme.secondaryContainer
                     } else {
                         MaterialTheme.colorScheme.outline
                     },
@@ -138,7 +136,7 @@ private fun AirportCodeChip(
     Surface(
         color =
         if (isDestination) {
-            LightSecondaryFixed.copy(alpha = 0.5f)
+            MaterialTheme.colorScheme.secondaryContainer
         } else {
             MaterialTheme.colorScheme.surfaceContainerHigh
         },
@@ -153,7 +151,7 @@ private fun AirportCodeChip(
             fontWeight = FontWeight.Bold,
             color =
             if (isDestination) {
-                MaterialTheme.colorScheme.secondary
+                MaterialTheme.colorScheme.onSecondaryContainer
             } else {
                 MaterialTheme.colorScheme.outline
             },

@@ -121,8 +121,8 @@ fun NavigationRoot(modifier: Modifier = Modifier) {
             entry<Route.Dates> {
                 DateSelectionRoute(
                     onBack = { backStack.removeLastOrNull() },
-                    onConfirm = { start, end ->
-                        searchViewModel.onDatesSelected(outbound = start, inbound = end)
+                    onConfirm = { start, end, isOneWay ->
+                        searchViewModel.onDatesSelected(outbound = start, inbound = end, isOneWay = isOneWay)
                         backStack.removeLastOrNull()
                     },
                 )

@@ -25,6 +25,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.adrc95.iberia.R
@@ -77,12 +78,24 @@ internal fun DatesAndPassengersRow(
                             modifier = Modifier.padding(horizontal = 6.dp),
                             tint = MaterialTheme.colorScheme.outline,
                         )
-                        DateColumn(
-                            day = dates.inboundDay,
-                            weekday = dates.inboundWeekday,
-                            modifier = Modifier.weight(1f),
-                            alignment = Alignment.End,
-                        )
+                        if (dates.inboundDay.isBlank()) {
+                            Text(
+                                text = stringResource(id = R.string.dates_no_date),
+                                modifier = Modifier.weight(1f),
+                                fontSize = 12.sp,
+                                lineHeight = 16.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                textAlign = TextAlign.End,
+                            )
+                        } else {
+                            DateColumn(
+                                day = dates.inboundDay,
+                                weekday = dates.inboundWeekday,
+                                modifier = Modifier.weight(1f),
+                                alignment = Alignment.End,
+                            )
+                        }
                     }
                 }
             }

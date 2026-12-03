@@ -22,7 +22,6 @@ import androidx.compose.ui.unit.sp
 import com.adrc95.iberia.R
 import com.adrc95.iberia.presentation.core.util.monthName
 import com.adrc95.iberia.presentation.dates.DataSelectionViewModel.DateSelectionUiState
-import com.adrc95.iberia.presentation.ui.theme.LightSecondaryFixed
 import com.kizitonwose.calendar.core.CalendarDay
 import com.kizitonwose.calendar.core.DayPosition
 import java.time.YearMonth
@@ -61,12 +60,12 @@ internal fun DayCell(
     val isPast = date.isBefore(state.today)
     val start = state.startDate
     val end = state.endDate
-    val hasRange = start != null && end != null && start != end
+    val hasRange = !state.isOneWay && start != null && end != null && start != end
     val isStart = date == start
     val isEnd = end != null && date == end
     val isSelected = isStart || (isEnd && !state.isOneWay)
     val isInRange = hasRange && date.isAfter(start) && date.isBefore(end)
-    val rangeColor = LightSecondaryFixed
+    val rangeColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.18f)
 
     Box(
         modifier =
@@ -104,7 +103,7 @@ internal fun DayCell(
             Modifier
                 .size(width = 44.dp, height = 48.dp)
                 .background(
-                    color = if (isSelected) MaterialTheme.colorScheme.secondary else Color.Transparent,
+                    color = if (isSelected) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent,
                     shape = RoundedCornerShape(12.dp),
                 ),
             contentAlignment = Alignment.Center,
@@ -118,7 +117,7 @@ internal fun DayCell(
                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
                         color =
                         when {
-                            isSelected -> MaterialTheme.colorScheme.onSecondary
+                            isSelected -> MaterialTheme.colorScheme.onSecondaryContainer
                             isPast -> MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
                             else -> MaterialTheme.colorScheme.primary
                         },
