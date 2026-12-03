@@ -24,9 +24,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.adrc95.iberia.R
+import com.adrc95.iberia.presentation.core.util.appLocale
 import com.adrc95.iberia.presentation.flights.model.FlightDetailDisplayModel
 import com.adrc95.iberia.presentation.ui.theme.AppShapes
-import java.util.Locale
 
 @Composable
 internal fun TechnicalCard(flight: FlightDetailDisplayModel) {
@@ -149,4 +149,4 @@ internal fun FlightDetailDisplayModel.distanceLabel(): String = listOfNotNull(
     distanceNm?.let { stringResource(id = R.string.flight_detail_nm, it.toThousands()) },
 ).joinToString(" · ")
 
-private fun Int.toThousands(): String = String.format(Locale.getDefault(), "%,d", this)
+private fun Int.toThousands(): String = String.format(appLocale, "%,d", this)

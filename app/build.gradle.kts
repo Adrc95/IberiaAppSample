@@ -61,6 +61,10 @@ android {
         shaders = false
     }
 
+    androidResources {
+        localeFilters += listOf("es", "en")
+    }
+
     sourceSets {
         getByName("test").java.directories.add("src/sharedTest/java")
         getByName("androidTest").java.directories.add("src/sharedTest/java")

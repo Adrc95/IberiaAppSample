@@ -188,9 +188,9 @@ La pantalla inicial está centrada en la búsqueda de vuelos, ya que es el objet
 
 He dedicado bastante atención a comprobar que las distintas partes de la aplicación funcionan correctamente, tanto de forma individual como en conjunto.
 
-Actualmente el proyecto cuenta con **242 tests**:
+Actualmente el proyecto cuenta con **245 tests**:
 
-### Tests unitarios (176)
+### Tests unitarios (179)
 
 Comprueban principalmente:
 
@@ -417,9 +417,9 @@ The first screen focuses on flight search, as it is the main purpose of the app.
 
 I put a lot of attention into checking that the different parts of the app work correctly, both on their own and together.
 
-The project currently has **242 tests**:
+The project currently has **245 tests**:
 
-### Unit tests (176)
+### Unit tests (179)
 
 They mainly check:
 
